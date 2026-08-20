@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- =====================================================
+         BASIC DOCUMENT SETTINGS
+         ===================================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+
+    <!-- =====================================================
+         PAGE INFORMATION
+         ===================================================== -->
+
+    <title>Keep Notes</title>
+
+    <meta
+        name="description"
+        content="A simple Google Keep style notes application."
+    >
+
+
+    <!-- =====================================================
+         CSS FILE
+         ===================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="./style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         1. HEADER
+         ===================================================== -->
+
+    <header class="keep-header">
+
+
+        <!-- =================================================
+             LEFT SIDE OF HEADER
+             Contains menu and application logo
+             ================================================= -->
+
+        <div class="header-left">
+
+
+            <!-- Menu Button -->
+
+            <button
+                class="header-icon menu-button"
+                aria-label="Open menu"
+            >
+                <span data-icon="menu"></span>
+            </button>
+
+
+            <!-- Application Logo / Brand -->
+
+            <a
+                class="keep-brand"
+                href="./"
+            >
+
+                <span class="keep-logo">
+                    <span data-icon="bulb"></span>
+                </span>
+
+                <span>
+                    Keep Notes
+                </span>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- =================================================
+             SEARCH BAR
+             ================================================= -->
+
+        <label class="keep-search">
+
+            <!-- Search Icon -->
+
+            <span data-icon="search"></span>
+
+
+            <!-- Search Input -->
+
+            <input
+                id="searchInput"
+                type="search"
+                placeholder="Search"
+                aria-label="Search notes"
+            >
+
+
+            <!-- Clear Search Button -->
+
+            <button
+                id="clearSearch"
+                class="search-clear"
+                type="button"
+                aria-label="Clear search"
+            ></button>
+
+        </label>
+
+
+
+        <!-- =================================================
+             RIGHT SIDE HEADER ACTIONS
+             ================================================= -->
+
+        <div class="header-actions">
+
+
+            <!-- Refresh Button -->
+
+            <button
+                id="refreshButton"
+                class="header-icon"
+                aria-label="Refresh"
+            >
+                <span data-icon="refresh"></span>
+            </button>
+
+
+            <!-- Settings Button -->
+
+            <button
+                class="header-icon"
+                aria-label="Settings"
+            >
+                <span data-icon="settings"></span>
+            </button>
+
+
+            <!-- Change View Button -->
+
+            <button
+                class="header-icon"
+                aria-label="Change view"
+            >
+                <span data-icon="grid"></span>
+            </button>
+
+
+            <!-- User Avatar -->
+
+            <span class="avatar">
+                P
+            </span>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         2. MAIN APPLICATION BODY
+         ===================================================== -->
+
+    <div class="keep-body">
+
+
+        <!-- =================================================
+             3. SIDEBAR
+             ================================================= -->
+
+        <aside class="keep-sidebar">
+
+
+            <!-- Navigation Menu -->
+
+            <nav aria-label="Keep navigation">
+
+
+                <!-- Notes -->
+
+                <button
+                    class="keep-nav-item selected"
+                    data-view="notes"
+                >
+
+                    <span data-icon="bulb"></span>
+
+                    <b>
+                        Notes
+                    </b>
+
+                </button>
+
+
+
+                <!-- Pinned Notes -->
+
+                <button
+                    class="keep-nav-item"
+                    data-view="pinned"
+                >
+
+                    <span data-icon="pin"></span>
+
+                    <b>
+                        Pinned
+                    </b>
+
+                </button>
+
+
+
+                <!-- Archived Notes -->
+
+                <button
+                    class="keep-nav-item"
+                    data-view="archive"
+                >
+
+                    <span data-icon="archive"></span>
+
+                    <b>
+                        Archive
+                    </b>
+
+                </button>
+
+
+
+                <!-- Trash -->
+
+                <button
+                    class="keep-nav-item"
+                    data-view="trash"
+                >
+
+                    <span data-icon="trash"></span>
+
+                    <b>
+                        Trash
+                    </b>
+
+                </button>
+
+            </nav>
+
+        </aside>
+
+
+
+        <!-- =================================================
+             4. MAIN CONTENT
+             ================================================= -->
+
+        <main class="keep-main">
+
+
+            <!-- =================================================
+                 5. CREATE NOTE SECTION
+                 ================================================= -->
+
+            <section
+                id="quickAdd"
+                class="quick-add"
+                aria-label="Create a note"
+            >
+
+
+                <!-- Initial "Take a note" Button -->
+
+                <button
+                    id="takeNoteButton"
+                    class="take-note-button"
+                    type="button"
+                >
+                    Take a note...
+                </button>
+
+
+
+                <!-- =================================================
+                     NOTE COMPOSER
+                     Initially hidden
+                     ================================================= -->
+
+                <div
+                    id="composerFields"
+                    class="composer-fields hidden"
+                >
+
+
+                    <!-- Note Title -->
+
+                    <input
+                        id="newTitle"
+                        class="quick-title"
+                        placeholder="Title"
+                        aria-label="Note title"
+                    >
+
+
+                    <!-- Note Description -->
+
+                    <textarea
+                        id="newDescription"
+                        class="quick-description"
+                        rows="3"
+                        placeholder="Take a note..."
+                        aria-label="Note text"
+                    ></textarea>
+
+
+
+                    <!-- =================================================
+                         NOTE FOOTER
+                         ================================================= -->
+
+                    <div class="quick-footer">
+
+
+                        <!-- Color Selection -->
+
+                        <div
+                            id="newColors"
+                            class="color-picker"
+                            aria-label="Note color"
+                        ></div>
+
+
+
+                        <!-- Composer Buttons -->
+
+                        <div>
+
+
+                            <!-- Close Button -->
+
+                            <button
+                                id="closeComposer"
+                                class="text-button"
+                                type="button"
+                            >
+                                Close
+                            </button>
+
+
+                            <!-- Save Button -->
+
+                            <button
+                                id="saveNote"
+                                class="text-button strong"
+                                type="button"
+                            >
+                                Save
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 6. EMPTY STATE
+                 =================================================
+
+                 JavaScript will display this section when:
+                 - There are no notes
+                 - Search has no results
+                 - Archive is empty
+                 - Trash is empty
+            -->
+
+            <div
+                id="emptyView"
+                class="empty-state hidden"
+            ></div>
+
+
+
+            <!-- =================================================
+                 7. NOTES DISPLAY SECTION
+                 ================================================= -->
+
+            <section id="notesView">
+
+
+                <!-- Section Heading -->
+
+                <div
+                    id="sectionLabel"
+                    class="section-label"
+                >
+                    NOTES
+                </div>
+
+
+
+                <!-- Notes Grid
+
+                     JavaScript dynamically creates
+                     note cards inside this container.
+                -->
+
+                <div
+                    id="notesGrid"
+                    class="keep-notes-grid"
+                ></div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 8. CLEAR ALL NOTES
+                 ================================================= -->
+
+            <button
+                id="clearAll"
+                class="clear-link"
+                type="button"
+            >
+                Clear all notes
+            </button>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         9. TOAST NOTIFICATION
+         =====================================================
+
+         JavaScript uses this element to display messages like:
+
+         "Note created"
+         "Note updated"
+         "Note deleted"
+         "Note copied"
+    -->
+
+    <div
+        id="toast"
+        class="keep-toast hidden"
+        role="status"
+    ></div>
+
+
+
+    <!-- =====================================================
+         10. EDIT NOTE MODAL
+         ===================================================== -->
+
+
+    <!-- Dark Background -->
+
+    <div
+        id="modalBackdrop"
+        class="keep-modal-backdrop hidden"
+    >
+
+
+        <!-- Modal Content -->
+
+        <section
+            id="modal"
+            class="keep-modal"
+            role="dialog"
+            aria-modal="true"
+        ></section>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         11. JAVASCRIPT FILE
+         ===================================================== -->
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
